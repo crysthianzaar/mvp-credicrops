@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  --bg:        #04080b;
+  --bg-2:      #070d12;
+  --surface:   #0b1418;
+  --surface-2: #0f1c23;
+  --border:    rgba(255,255,255,.07);
+  --border-hi: rgba(255,255,255,.13);
+  --fg:        #f1f5f1;
+  --fg-2:      #c8d4c8;
+  --muted:     #607068;
+
+  --green:     #3ddc84;
+  --green-2:   #27b866;
+  --cyan:      #00d4ff;
+  --amber:     #f5a623;
+  --purple:    #a855f7;
+
+  /* HeroUI compat */
+  --accent:             var(--green);
+  --accent-foreground:  #000;
+  --background:         var(--bg);
+  --foreground:         var(--fg);
+  --danger:             #ff4d4d;
+  --danger-foreground:  #fff;
+  --success:            var(--green);
+  --success-foreground: #000;
+  --warning:            var(--amber);
+  --warning-foreground: #000;
+  --default:            var(--surface-2);
+  --default-foreground: var(--fg);
+  --focus:              var(--cyan);
+  --overlay:            var(--surface);
+  --overlay-foreground: var(--fg);
+  --field-background:   var(--surface-2);
+  --field-foreground:   var(--fg);
+  --field-placeholder:  var(--muted);
+  --field-radius:       0.75rem;
+  --scrollbar:          var(--surface-2);
+  --segment:            var(--surface-2);
+  --segment-foreground: var(--fg);
+  --separator:          var(--border);
+  --surface-foreground: var(--fg);
+  --surface-secondary:  var(--surface-2);
+  --surface-secondary-foreground: var(--fg);
+  --surface-tertiary:   var(--surface-2);
+  --surface-tertiary-foreground: var(--fg);
+  --radius: 0.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes float-label {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes scan-pass {
+  0%   { top: -4px;   opacity: 0; }
+  4%   { opacity: 1; }
+  96%  { opacity: 1; }
+  100% { top: 100%;  opacity: 0; }
+}
+@keyframes ring-pulse {
+  0%   { transform: scale(1);   opacity: .5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 0   0   rgba(61,220,132,0); }
+  50%      { box-shadow: 0 0 28px 6px rgba(61,220,132,.22); }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-fade-up     { animation: fade-up     .65s ease-out both; }
+.animate-fade-in     { animation: fade-in     .65s ease-out both; }
+.animate-scale-in    { animation: scale-in    .5s  ease-out both; }
+.animate-glow-pulse  { animation: glow-pulse  3s   ease-in-out infinite; }
+.animate-ticker      { animation: ticker      65s  linear infinite; }
+
+/* ─────────────────────────────────────────────────────────────
+   LANDING PAGE ELEMENTS
+───────────────────────────────────────────────────────────── */
+.terrain {
+  background:
+    radial-gradient(ellipse 70% 50% at 25% 65%, rgba(18,85,28,.95)  0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 70% 35%, rgba(10,60,18,.9)   0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 50% 70%, rgba(30,100,38,.8)  0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 15% 25%, rgba(6,40,12,.85)   0%, transparent 50%),
+    linear-gradient(175deg, #020b04 0%, #051208 35%, #040e06 65%, #030a04 100%);
+}
+.terrain-grid {
+  background-image:
+    linear-gradient(rgba(61,220,132,.06)  1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,220,132,.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.scan-sweep {
+  position: absolute; left: 0; right: 0; height: 2px;
+  pointer-events: none; z-index: 20;
+  animation: scan-pass 4s linear infinite;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(0,212,255,.0) 5%,
+    rgba(0,212,255,.8) 35%, rgba(61,220,132,.9) 50%,
+    rgba(0,212,255,.8) 65%, rgba(0,212,255,.0) 95%, transparent 100%);
+}
+.scan-glow {
+  position: absolute; left: 0; right: 0; height: 100px;
+  pointer-events: none; z-index: 19;
+  animation: scan-pass 4s linear infinite;
+  animation-delay: -.08s;
+  background: linear-gradient(to bottom, rgba(0,212,255,.07) 0%, rgba(61,220,132,.04) 40%, transparent 100%);
+}
+.layer-label {
+  position: absolute; display: flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 5px 12px 5px 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  white-space: nowrap; backdrop-filter: blur(8px);
+  background: rgba(4,8,11,.75); border: 1px solid rgba(61,220,132,.25);
+  color: #d0e8d4; pointer-events: none; z-index: 30;
+  animation: fade-in .6s ease-out both, float-label 5s ease-in-out infinite;
+}
+.layer-label .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.orbital { position: absolute; border-radius: 50%; pointer-events: none; }
+.orbital-border { border: 1px solid rgba(0,212,255,.12); }
+.orbital-pulse  { border: 1px solid rgba(61,220,132,.3); animation: ring-pulse 2.4s ease-out infinite; }
+
+/* ─────────────────────────────────────────────────────────────
+   TYPOGRAPHY
+───────────────────────────────────────────────────────────── */
+.text-gradient-green {
+  background: linear-gradient(135deg, #3ddc84 0%, #00d4ff 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-earth {
+  background: linear-gradient(135deg, #5aff9a 0%, #3ddc84 55%, #00b4d8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARDS
+───────────────────────────────────────────────────────────── */
+.card-sat {
+  background: var(--surface); border: 1px solid var(--border);
+  overflow: hidden; transition: border-color .25s, transform .25s, box-shadow .25s;
+  position: relative;
+}
+.card-sat:hover {
+  border-color: rgba(61,220,132,.25); transform: translateY(-2px);
+  box-shadow: 0 16px 48px rgba(0,0,0,.5), 0 0 0 1px rgba(61,220,132,.08);
+}
+.card-sat::before {
+  content: ''; position: absolute; inset-inline: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(61,220,132,.4), transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+}
+.card-sat:hover::before { transform: scaleX(1); }
+
+/* Ticker */
+.ticker-wrap { overflow: hidden; mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%); }
+.ticker-track { display: flex; width: max-content; }
+.ticker-track:hover { animation-play-state: paused; }
+
+/* stat numbers */
+.stat-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
